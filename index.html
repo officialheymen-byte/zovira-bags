@@ -4,164 +4,205 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ZOVIRA BAGS | Carry Your Style</title>
-<meta name="description" content="Discover elegant ladies handbags at ZOVIRA BAGS. Free delivery and Cash on Delivery.">
+<title>ZOVIRA BAGS | Premium Collection</title>
+<meta name="description" content="Explore the ZOVIRA BAGS collection. Premium ladies handbags, sling bags, totes and shoulder bags. Free delivery and Cash on Delivery.">
 <style>
-:root{--gold:#d6b36a;--black:#090909;--dark:#151515;--cream:#f8f5ef}
+:root{--gold:#d8b66b;--black:#090909;--cream:#f8f6f1}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);font-family:Arial,sans-serif;color:#171717}
-header{background:#080808;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:800;letter-spacing:3px;color:var(--gold)}
-.logo small{display:block;font-size:9px;letter-spacing:4px;text-align:center;color:white;margin-top:4px}
-.cartbtn{background:var(--gold);border:0;padding:10px 15px;border-radius:5px;font-weight:bold;cursor:pointer}
-.hero{background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.25)),url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1400&q=85') center/cover;min-height:380px;color:white;display:flex;align-items:center;padding:45px 8%}
-.hero h1{font-size:42px;max-width:480px;margin:0 0 12px;color:var(--gold)}
-.hero p{font-size:16px;line-height:1.6}
-.hero button,.goldbtn{background:var(--gold);border:0;padding:13px 22px;font-weight:bold;border-radius:4px;cursor:pointer}
-.free{background:#171717;color:var(--gold);text-align:center;padding:13px;font-size:14px;letter-spacing:1px}
+body{margin:0;background:var(--cream);color:#171717;font-family:Arial,sans-serif}
+header{background:#080808;color:white;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{color:var(--gold);font-weight:900;font-size:23px;letter-spacing:3px}
+.logo small{display:block;color:white;text-align:center;font-size:9px;letter-spacing:4px;margin-top:4px}
+button{cursor:pointer}
+.cartbtn{background:var(--gold);border:0;border-radius:4px;padding:11px 15px;font-weight:bold}
+.hero{min-height:390px;padding:45px 8%;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#000e,#0004),url('https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1600&q=90') center/cover}
+.hero h1{font-size:clamp(34px,6vw,58px);color:var(--gold);max-width:550px;margin:0 0 12px}
+.hero p{font-size:17px;line-height:1.6;max-width:420px}
+.goldbtn{background:var(--gold);color:#111;border:0;padding:13px 22px;font-weight:bold;border-radius:4px}
+.strip{background:#111;color:var(--gold);text-align:center;padding:13px;font-size:13px;letter-spacing:1.5px}
 section{padding:35px 5%}
 .heading{text-align:center;margin-bottom:25px}
-.heading h2{margin:0 0 8px;font-size:27px}
+.heading h2{font-size:28px;margin:0 0 8px}
 .heading p{color:#777;margin:0}
-.search{display:block;width:100%;max-width:500px;margin:0 auto 18px;padding:13px;border:1px solid #ddd;border-radius:5px;font-size:15px}
-.filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:25px}
-.filters button{border:1px solid #c8ad72;background:white;padding:9px 15px;border-radius:25px;cursor:pointer}
+.search{display:block;width:100%;max-width:550px;margin:0 auto 17px;padding:14px;border:1px solid #ddd;border-radius:5px;font-size:15px}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid #c5a35e;background:white;padding:9px 16px;border-radius:25px}
 .filters button.active{background:#111;color:var(--gold)}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.product{background:white;border-radius:8px;overflow:hidden;box-shadow:0 3px 14px #00000010}
-.product img{width:100%;height:245px;object-fit:cover;cursor:pointer}
-.productinfo{padding:14px}
-.product h3{font-size:16px;margin:0 0 9px}
-.price{font-weight:bold;font-size:18px}
-.old{color:#999;text-decoration:line-through;font-size:13px;margin-left:6px}
-.product button{width:100%;margin-top:12px;background:#111;color:var(--gold);border:0;padding:11px;border-radius:4px;cursor:pointer}
-.panel{display:none;background:white;padding:22px;border-radius:9px;max-width:700px;margin:20px auto;box-shadow:0 3px 20px #00000012}
-.panel h2{margin-top:0}
-.close{float:right;border:0;background:#eee;padding:7px 12px;cursor:pointer}
-.cartitem{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:12px 0}
-.qty button{padding:5px 10px;margin:0 4px;cursor:pointer}
-.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:5px;margin:7px 0 14px;font-size:15px}
-.total{font-size:19px;font-weight:bold;line-height:1.8}
-.notice{background:#f7f0df;padding:12px;border-radius:5px;font-size:14px;line-height:1.5}
-footer{background:#090909;color:#ddd;text-align:center;padding:30px 15px;line-height:1.8}
-footer a{color:var(--gold);text-decoration:none;margin:0 7px}
-.review{background:white;padding:18px;border-radius:7px;margin:8px 0}
-.small{font-size:12px;color:#777}
-#detailImage{width:100%;max-height:350px;object-fit:contain}
-@media(max-width:750px){.products{grid-template-columns:repeat(2,1fr);gap:12px}.product img{height:190px}.hero{min-height:320px}.hero h1{font-size:32px}}
-@media(max-width:420px){.products{grid-template-columns:1fr 1fr}.product img{height:155px}.productinfo{padding:10px}.product h3{font-size:14px}}
+.resultline{display:flex;justify-content:space-between;align-items:center;margin:12px 0;color:#666;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.product{background:white;border-radius:7px;overflow:hidden;box-shadow:0 3px 15px #0000000c;transition:.2s}
+.product:hover{transform:translateY(-3px);box-shadow:0 8px 22px #00000015}
+.product img{width:100%;height:230px;object-fit:cover;display:block;cursor:pointer;background:#eee}
+.info{padding:13px}
+.tag{font-size:10px;letter-spacing:1px;color:#99752f;text-transform:uppercase}
+.product h3{font-size:14px;min-height:34px;margin:7px 0}
+.price{font-size:17px;font-weight:bold}
+.old{font-size:12px;color:#999;text-decoration:line-through;margin-left:6px}
+.product .add{width:100%;margin-top:12px;padding:11px;border:0;background:#111;color:var(--gold);font-weight:bold;border-radius:3px}
+.panel{display:none;background:white;padding:22px;border-radius:8px;max-width:700px;margin:20px auto;box-shadow:0 4px 25px #0002}
+.close{float:right;border:0;background:#eee;padding:8px 12px}
+.field{width:100%;padding:12px;border:1px solid #ddd;border-radius:4px;margin:7px 0 14px;font:inherit}
+.cartitem{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #eee;padding:12px 0}
+.qty button{padding:5px 9px;margin:0 2px}
+.total{font-weight:bold;font-size:18px;line-height:1.8;margin:15px 0}
+.notice{background:#f7f0df;padding:13px;border-radius:5px;font-size:14px;line-height:1.6}
+.detailimg{width:100%;max-height:350px;object-fit:contain}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.feature{background:white;padding:20px;text-align:center;border-radius:6px}
+footer{background:#080808;color:#ddd;text-align:center;padding:32px 15px;line-height:1.9}
+footer a{color:var(--gold);text-decoration:none;margin:0 8px}
+.small{font-size:12px;color:#888}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product img{height:175px}.info{padding:10px}.product h3{font-size:13px}.hero{min-height:320px}.features{grid-template-columns:1fr}.resultline{font-size:12px}}
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">ZOVIRA BAGS<small>CARRY YOUR STYLE</small></div>
-  <button class="cartbtn" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button>
+ <div class="logo">ZOVIRA BAGS<small>CARRY YOUR STYLE</small></div>
+ <button class="cartbtn" onclick="showCart()">CART (<span id="cartCount">0</span>)</button>
 </header>
 
 <div class="hero">
-  <div>
-    <h1>Elegance in Every Carry</h1>
-    <p>Discover your everyday style with our beautiful collection of ladies bags.</p>
-    <button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
-  </div>
+ <div>
+  <h1>Elegance in Every Carry.</h1>
+  <p>Discover your style. Explore our collection of handbags designed for every occasion.</p>
+  <button class="goldbtn" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">EXPLORE COLLECTION</button>
+ </div>
 </div>
 
-<div class="free">✦ FREE DELIVERY ON ALL ORDERS ✦ CASH ON DELIVERY AVAILABLE ✦</div>
+<div class="strip">✦ FREE DELIVERY ✦ CASH ON DELIVERY ✦ SHOP YOUR STYLE ✦</div>
 
 <section id="shop">
-  <div class="heading">
-    <h2>Our Collection</h2>
-    <p>Find the perfect bag for every occasion.</p>
-  </div>
-  <input class="search" id="search" placeholder="Search bags..." oninput="renderProducts()">
-  <div class="filters" id="filters">
-    <button class="active" onclick="setCategory('All',this)">All</button>
-    <button onclick="setCategory('Handbag',this)">Handbag</button>
-    <button onclick="setCategory('Sling',this)">Sling</button>
-    <button onclick="setCategory('Tote',this)">Tote</button>
-    <button onclick="setCategory('Shoulder',this)">Shoulder</button>
-  </div>
-  <div class="products" id="products"></div>
+ <div class="heading">
+  <h2>THE ZOVIRA COLLECTION</h2>
+  <p>100 styles to explore</p>
+ </div>
+ <input class="search" id="search" placeholder="Search handbags, sling bags, totes..." oninput="renderProducts()">
+ <div class="filters">
+  <button class="active" onclick="setCategory('All',this)">All Products</button>
+  <button onclick="setCategory('Handbag',this)">Handbags</button>
+  <button onclick="setCategory('Sling',this)">Sling Bags</button>
+  <button onclick="setCategory('Shoulder',this)">Shoulder Bags</button>
+  <button onclick="setCategory('Tote',this)">Tote Bags</button>
+ </div>
+ <div class="resultline">
+  <span id="resultCount">Showing 100 products</span>
+  <span>Free Delivery</span>
+ </div>
+ <div class="products" id="products"></div>
 </section>
 
 <div class="panel" id="detail">
-  <button class="close" onclick="hidePanels()">Close ✕</button>
-  <div id="detailContent"></div>
+ <button class="close" onclick="hidePanels()">CLOSE ✕</button>
+ <div id="detailContent"></div>
 </div>
 
 <div class="panel" id="cartPanel">
-  <button class="close" onclick="hidePanels()">Close ✕</button>
-  <h2>Your Shopping Cart</h2>
-  <div id="cartItems"></div>
-  <div class="total" id="cartTotal"></div>
-  <div class="notice">🚚 Delivery: FREE<br>💵 Payment: Cash on Delivery (COD)</div>
-  <h3>Customer Details</h3>
-  <form id="orderForm">
-    <label>Full Name</label>
-    <input class="field" id="customerName" required placeholder="Enter your name">
-    <label>Mobile Number</label>
-    <input class="field" id="customerPhone" required type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number">
-    <label>Complete Delivery Address</label>
-    <textarea class="field" id="customerAddress" required rows="3" placeholder="House no., street, city, state, PIN code"></textarea>
-    <div class="notice">Your order will be sent to ZOVIRA BAGS on WhatsApp. We will confirm availability and estimated delivery date with you.</div>
-    <button class="goldbtn" style="width:100%;margin-top:15px" type="submit">PLACE COD ORDER ON WHATSAPP</button>
-  </form>
+ <button class="close" onclick="hidePanels()">CLOSE ✕</button>
+ <h2>Your Shopping Cart</h2>
+ <div id="cartItems"></div>
+ <div class="total" id="cartTotal"></div>
+ <div class="notice">🚚 Delivery: FREE<br>💵 Payment: Cash on Delivery (COD)</div>
+ <h3>Delivery Details</h3>
+ <form id="orderForm">
+  <label>Full Name</label>
+  <input class="field" id="customerName" required placeholder="Your full name">
+  <label>10-digit Mobile Number</label>
+  <input class="field" id="customerPhone" required type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="Mobile number">
+  <label>Complete Address with PIN Code</label>
+  <textarea class="field" id="customerAddress" required rows="3" placeholder="House number, street, city, state and PIN code"></textarea>
+  <div class="notice">Your order will be sent to our WhatsApp. Product availability and estimated delivery date will be confirmed by our team.</div>
+  <button class="goldbtn" type="submit" style="width:100%;margin-top:15px">PLACE COD ORDER ON WHATSAPP</button>
+ </form>
 </div>
 
 <section>
-  <div class="heading"><h2>Why Shop With Us?</h2></div>
-  <div class="review">🚚 <b>Free Delivery</b><br>Delivery charges are zero.</div>
-  <div class="review">💵 <b>Cash on Delivery</b><br>Pay when your order is delivered.</div>
-  <div class="review">💬 <b>Personal Support</b><br>Connect with us directly on WhatsApp.</div>
-</section>
-
-<section>
-  <div class="heading"><h2>Customer Reviews</h2><p>Sample layout — replace with genuine customer reviews after receiving them.</p></div>
-  <div class="review">★★★★★<br>“Beautiful collection and elegant styles.”<br><span class="small">Demo review — not a verified customer review</span></div>
-  <div class="review">★★★★★<br>“Looking forward to shopping with ZOVIRA.”<br><span class="small">Demo review — not a verified customer review</span></div>
+ <div class="heading"><h2>THE ZOVIRA EXPERIENCE</h2><p>A simple and convenient shopping experience.</p></div>
+ <div class="features">
+  <div class="feature"><div style="font-size:28px">🚚</div><b>Free Delivery</b><p class="small">No delivery charge added to your order.</p></div>
+  <div class="feature"><div style="font-size:28px">💵</div><b>Cash on Delivery</b><p class="small">Choose COD when placing your order.</p></div>
+  <div class="feature"><div style="font-size:28px">💬</div><b>WhatsApp Support</b><p class="small">Contact us directly for order assistance.</p></div>
+ </div>
 </section>
 
 <footer>
-  <div class="logo">ZOVIRA BAGS</div>
-  Carry Your Style<br>
-  <a href="https://www.instagram.com/" target="_blank">Instagram</a> |
-  <a href="https://wa.me/917426845092" target="_blank">WhatsApp</a>
-  <p class="small">For orders, availability and delivery details, contact us on WhatsApp.</p>
-  <p class="small">© 2026 ZOVIRA BAGS. All rights reserved.</p>
+ <div class="logo">ZOVIRA BAGS</div>
+ <div>Carry Your Style</div>
+ <p><a href="https://www.instagram.com/" target="_blank">Instagram</a>
+ <a href="https://wa.me/917426845092" target="_blank">WhatsApp</a></p>
+ <p class="small">Product photographs and listings are illustrative samples. Please confirm product availability before ordering.</p>
+ <p class="small">© 2026 ZOVIRA BAGS. All rights reserved.</p>
 </footer>
 
 <script>
-const WHATSAPP_NUMBER = "917426845092";
-const DELIVERY_CHARGE = 0;
+const WHATSAPP_NUMBER="917426845092";
+const DELIVERY_CHARGE=0;
 
-const products = [
-{id:1,name:"Classic Black Handbag",price:699,old:999,category:"Handbag",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85"},
-{id:2,name:"Elegant Brown Bag",price:599,old:899,category:"Shoulder",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85"},
-{id:3,name:"Premium Ladies Bag",price:799,old:1199,category:"Handbag",image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=85"},
-{id:4,name:"Everyday Fashion Bag",price:499,old:799,category:"Tote",image:"https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=700&q=85"},
-{id:5,name:"Luxury Shoulder Bag",price:699,old:999,category:"Shoulder",image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=85"},
-{id:6,name:"Stylish Party Bag",price:599,old:899,category:"Sling",image:"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=700&q=85"}
+/* 25 listings in each of 4 categories = 100 products */
+const styles=[
+"Classic","Elegant","Premium","Everyday","Luxury",
+"Chic","Grace","Modern","Royal","Urban",
+"Timeless","Glamour","Signature","Essential","Sophia",
+"Elite","Aurora","Bella","Diva","Noir",
+"Opal","Velvet","Pearl","Muse","Luxe"
 ];
 
-let cart = [];
-let category = "All";
+const categories=[
+{name:"Handbag",price:699},
+{name:"Sling",price:499},
+{name:"Shoulder",price:649},
+{name:"Tote",price:599}
+];
+
+const photos=[
+"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=90",
+"https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=90"
+];
+
+const products=[];
+let id=1;
+
+categories.forEach((cat,catIndex)=>{
+ styles.forEach((style,i)=>{
+  products.push({
+   id:id++,
+   name:style+" "+cat.name+" Bag",
+   category:cat.name,
+   price:499+((i*37+catIndex*23)%301),
+   old:799+((i*41+catIndex*29)%401),
+   image:photos[(i+catIndex*2)%photos.length]
+  });
+ });
+});
+
+let cart=[];
+let category="All";
 
 function renderProducts(){
- const query = document.getElementById("search").value.toLowerCase();
- const filtered = products.filter(p =>
- (category==="All" || p.category===category) &&
- p.name.toLowerCase().includes(query)
+ const query=document.getElementById("search").value.toLowerCase();
+ const filtered=products.filter(p=>
+  (category==="All"||p.category===category)&&
+  p.name.toLowerCase().includes(query)
  );
- document.getElementById("products").innerHTML = filtered.length ? filtered.map(p=>`
- <div class="product">
-  <img src="${p.image}" alt="${p.name}" onclick="showDetail(${p.id})">
-  <div class="productinfo">
-   <h3>${p.name}</h3>
-   <div class="price">₹${p.price}<span class="old">₹${p.old}</span></div>
-   <button onclick="addToCart(${p.id})">ADD TO CART</button>
-  </div>
- </div>`).join("") : "<p>No products found.</p>";
+ document.getElementById("resultCount").textContent="Showing "+filtered.length+" products";
+ document.getElementById("products").innerHTML=filtered.map(p=>`
+  <article class="product">
+   <img loading="lazy" src="${p.image}" alt="${p.name}" onclick="showDetail(${p.id})">
+   <div class="info">
+    <div class="tag">${p.category} Collection</div>
+    <h3>${p.name}</h3>
+    <div class="price">₹${p.price}<span class="old">₹${p.old}</span></div>
+    <button class="add" onclick="addToCart(${p.id})">ADD TO CART</button>
+   </div>
+  </article>
+ `).join("");
 }
 
 function setCategory(value,btn){
@@ -171,33 +212,36 @@ function setCategory(value,btn){
  renderProducts();
 }
 
+function updateCount(){
+ document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
+}
+
 function addToCart(id){
  const item=cart.find(x=>x.id===id);
  if(item)item.qty++;
  else cart.push({id,qty:1});
  updateCount();
- alert("Added to cart!");
-}
-
-function updateCount(){
- document.getElementById("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);
-}
-
-function showDetail(id){
- const p=products.find(x=>x.id===id);
- document.getElementById("detailContent").innerHTML=`
- <img id="detailImage" src="${p.image}" alt="${p.name}">
- <h2>${p.name}</h2><h3>₹${p.price}</h3>
- <p>Free delivery available. Cash on Delivery.</p>
- <button class="goldbtn" onclick="addToCart(${p.id});hidePanels()">ADD TO CART</button>`;
- hidePanels();
- document.getElementById("detail").style.display="block";
- document.getElementById("detail").scrollIntoView({behavior:"smooth"});
+ alert("Added to your cart!");
 }
 
 function hidePanels(){
  document.getElementById("detail").style.display="none";
  document.getElementById("cartPanel").style.display="none";
+}
+
+function showDetail(id){
+ const p=products.find(x=>x.id===id);
+ hidePanels();
+ document.getElementById("detailContent").innerHTML=`
+  <img class="detailimg" src="${p.image}" alt="${p.name}">
+  <div class="tag">${p.category} Collection</div>
+  <h2>${p.name}</h2>
+  <h3>₹${p.price}</h3>
+  <p>Free delivery available. Cash on Delivery.</p>
+  <button class="goldbtn" onclick="addToCart(${p.id});hidePanels()">ADD TO CART</button>
+ `;
+ document.getElementById("detail").style.display="block";
+ document.getElementById("detail").scrollIntoView({behavior:"smooth"});
 }
 
 function showCart(){
@@ -236,12 +280,14 @@ function changeQty(id,change){
  if(!item)return;
  item.qty+=change;
  if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
- updateCount();renderCart();
+ updateCount();
+ renderCart();
 }
 
 function removeItem(id){
  cart=cart.filter(x=>x.id!==id);
- updateCount();renderCart();
+ updateCount();
+ renderCart();
 }
 
 function makeOrderId(){
@@ -264,40 +310,49 @@ document.getElementById("orderForm").addEventListener("submit",function(e){
  const orderId=makeOrderId();
  const subtotal=cart.reduce((s,item)=>s+products.find(p=>p.id===item.id).price*item.qty,0);
 
- let message=
- `*NEW ORDER - ZOVIRA BAGS*%0A`+
- `Order ID: ${orderId}%0A%0A`+
- `*Customer Details*%0A`+
- `Name: ${encodeURIComponent(name)}%0A`+
- `Phone: ${phone}%0A`+
- `Address: ${encodeURIComponent(address)}%0A%0A`+
- `*Order Items*%0A`;
+ let lines=[
+  "*NEW ORDER - ZOVIRA BAGS*",
+  "Order ID: "+orderId,
+  "",
+  "*CUSTOMER DETAILS*",
+  "Name: "+name,
+  "Phone: "+phone,
+  "Address: "+address,
+  "",
+  "*ORDER ITEMS*"
+ ];
 
  cart.forEach(item=>{
   const p=products.find(x=>x.id===item.id);
-  message+=`${encodeURIComponent(p.name)} x ${item.qty} = Rs.${p.price*item.qty}%0A`;
+  lines.push(p.name+" x "+item.qty+" = Rs."+p.price*item.qty);
  });
 
- message+=
- `%0ASubtotal: Rs.${subtotal}`+
- `%0ADelivery: FREE`+
- `%0A*Total: Rs.${subtotal}*`+
- `%0APayment Method: CASH ON DELIVERY (COD)`+
- `%0A%0APlease confirm product availability and estimated delivery date.`;
+ lines.push(
+  "",
+  "Subtotal: Rs."+subtotal,
+  "Delivery: FREE",
+  "TOTAL: Rs."+subtotal,
+  "Payment: CASH ON DELIVERY (COD)",
+  "",
+  "Please confirm product availability and estimated delivery date."
+ );
 
- const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
- window.open(url,"_blank");
+ const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(lines.join("\n"));
+ const opened=window.open(url,"_blank");
 
  document.getElementById("cartPanel").innerHTML=`
- <h2>Order Details Prepared!</h2>
- <div class="notice">
- Your Order ID: <b>${orderId}</b><br><br>
- Your WhatsApp order message has been prepared. Please send the message in WhatsApp to submit your order.<br><br>
- Payment: Cash on Delivery<br>
- Delivery: FREE<br>
- Delivery date: To be confirmed by seller.
- </div>
- <button class="goldbtn" onclick="location.reload()" style="margin-top:15px">CONTINUE SHOPPING</button>`;
+  <h2>Order Message Prepared!</h2>
+  <div class="notice">
+   <b>Order ID: ${orderId}</b><br><br>
+   Your WhatsApp order message has been prepared.
+   Please press SEND in WhatsApp to submit your order.<br><br>
+   Payment: Cash on Delivery<br>
+   Delivery: FREE<br>
+   Delivery date: To be confirmed by seller.
+  </div>
+  <p>If WhatsApp did not open, <a href="${url}" target="_blank">tap here to open your order message</a>.</p>
+  <button class="goldbtn" onclick="location.reload()">CONTINUE SHOPPING</button>
+ `;
 });
 
 renderProducts();
