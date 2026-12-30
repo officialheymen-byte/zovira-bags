@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOVIRA BAGS | Luxury Collection</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#0c0c0c;color:#fff}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #383020}
+.logo{font-size:25px;font-weight:bold;color:#d5b46a;letter-spacing:3px}
+.cart{color:#d5b46a;font-weight:bold;cursor:pointer}
+.hero{padding:65px 7%;min-height:360px;display:flex;align-items:center;background:linear-gradient(90deg,#0c0c0c 20%,#17130d 70%,#302313)}
+.hero h1{font-size:45px;max-width:500px;line-height:1.2}
+.hero h1 span{color:#d5b46a}
+.hero p{color:#bbb;margin:18px 0;line-height:1.7}
+.btn{background:#d5b46a;color:#111;padding:13px 22px;border:0;border-radius:4px;font-weight:bold;cursor:pointer}
+.section{padding:45px 6%}
+.section h2{text-align:center;color:#d5b46a;margin-bottom:30px;letter-spacing:2px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#181818;border:1px solid #333;border-radius:9px;overflow:hidden}
+.card img{width:100%;height:220px;object-fit:cover;background:#292929}
+.details{padding:15px}
+.details h3{font-size:16px;margin-bottom:10px}
+.price{color:#d5b46a;font-weight:bold;margin-bottom:12px}
+.details button{width:100%;margin-top:8px}
+.secondary{background:#292929;color:#d5b46a;border:1px solid #d5b46a}
+#cartBox{display:none;background:#181818;padding:20px;margin:15px 6%;border:1px solid #d5b46a;border-radius:8px}
+#cartItems p{padding:9px 0;border-bottom:1px solid #333}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
+@media(max-width:650px){
+ .products{grid-template-columns:repeat(2,1fr);gap:12px}
+ .card img{height:155px}
+ .hero{min-height:300px;padding:40px 7%}
+ .hero h1{font-size:34px}
+ .section{padding:35px 4%}
+ .logo{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ZOVIRA BAGS</div>
+ <div class="cart" onclick="toggleCart()">🛍 CART (<span id="count">0</span>)</div>
+</header>
+
+<section class="hero">
+ <div>
+  <h1>STYLE THAT <span>SPEAKS.</span></h1>
+  <p>Discover your perfect handbag.<br>
+  Elegant designs. Everyday luxury.</p>
+  <button class="btn" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">SHOP COLLECTION</button>
+ </div>
+</section>
+
+<div id="cartBox">
+ <h3 style="color:#d5b46a;margin-bottom:15px">YOUR SHOPPING CART</h3>
+ <div id="cartItems">Your cart is empty.</div>
+ <h3 id="total" style="margin-top:15px">Total: ₹0</h3>
+ <button class="btn" style="margin-top:15px" onclick="checkout()">ORDER ON WHATSAPP</button>
+ <button class="btn secondary" style="margin-top:10px" onclick="toggleCart()">CLOSE CART</button>
+</div>
+
+<section class="section" id="collection">
+ <h2>OUR COLLECTION</h2>
+ <div class="products" id="products"></div>
+</section>
+
+<footer>
+ <h3 style="color:#d5b46a;letter-spacing:3px">ZOVIRA BAGS</h3>
+ <p style="margin:12px">Carry Your Style.</p>
+ <p>Premium Ladies Bags | India</p>
+ <p style="margin-top:15px">© 2026 ZOVIRA BAGS</p>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+const items=[
+ {name:"Classic Black Handbag",price:699,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+ {name:"Elegant Brown Bag",price:599,image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600"},
+ {name:"Premium Ladies Bag",price:799,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"},
+ {name:"Everyday Fashion Bag",price:499,image:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600"},
+ {name:"Luxury Shoulder Bag",price:699,image:"https://images.unsplash.com/photo-1590874103328-eac38a683ce7?w=600"},
+ {name:"Stylish Party Bag",price:599,image:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"}
+];
+
+let cart=[];
+
+function showProducts(){
+ document.getElementById("products").innerHTML=items.map((p,i)=>`
+ <div class="card">
+ <img src="${p.image}" alt="${p.name}">
+ <div class="details">
+ <h3>${p.name}</h3>
+ <div class="price">₹${p.price}</div>
+ <button class="btn" onclick="addCart(${i})">ADD TO CART</button>
+ <button class="btn secondary" onclick="buyNow(${i})">BUY NOW</button>
+ </div></div>`).join("");
+}
+
+function addCart(i){
+ cart.push(items[i]);
+ updateCart();
+ alert("Added to cart!");
+}
+
+function updateCart(){
+ document.getElementById("count").textContent=cart.length;
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map((p,i)=>`<p>${p.name} - ₹${p.price}
+ <button onclick="removeItem(${i})" style="float:right">Remove</button></p>`).join("")
+ :"Your cart is empty.";
+ let total=cart.reduce((sum,p)=>sum+p.price,0);
+ document.getElementById("total").textContent="Total: ₹"+total;
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ updateCart();
+}
+
+function toggleCart(){
+ let box=document.getElementById("cartBox");
+ box.style.display=box.style.display==="block"?"none":"block";
+}
+
+function sendOrder(products){
+ if(WHATSAPP_NUMBER==="91XXXXXXXXXX"){
+ alert("Pehle code mein apna WhatsApp number add karna hoga.");
+ return;
+ }
+ let total=products.reduce((sum,p)=>sum+p.price,0);
+ let message="Hello ZOVIRA BAGS! I want to order:\n"+
+ products.map(p=>p.name+" - ₹"+p.price).join("\n")+
+ "\nTotal: ₹"+total+
+ "\nPlease contact me for delivery details.";
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function checkout(){
+ if(!cart.length){alert("Your cart is empty!");return;}
+ sendOrder(cart);
+}
+
+function buyNow(i){
+ sendOrder([items[i]]);
+}
+
+showProducts();
+</script>
+</body>
+</html>
